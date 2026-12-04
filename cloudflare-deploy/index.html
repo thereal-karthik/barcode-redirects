@@ -174,3 +174,106 @@ window.addEventListener('hashchange',render);render();
 /* tables registered after this file was built are served by the API */
 fetch('/api/tables').then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.tables)return;var added=false;j.tables.forEach(function(t){if(!ST.tables.some(function(x){return x.slug===t.slug})){ST.tables.push(t);added=true}});if(added&&!busy)render()}).catch(function(){});
 })();</script></body></html>
+
+#!/usr/bin/env python3
+"""Adds the Mini QR (<1 cm) feature to cloudflare-deploy/index.html.
+Usage: python3 apply_qr_patch.py cloudflare-deploy/index.html [out.html]
+Every edit is an exact-match insertion; the script aborts if an anchor is not found exactly once,
+so the embedded workbooks and everything else stay byte-for-byte unchanged."""
+import sys, pathlib
+src = pathlib.Path(sys.argv[1]); dst = pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else sys.argv[1])
+h = src.read_text(encoding="utf-8")
+if "qrEnc(" in h: sys.exit("Already patched.")
+
+CSS = """.qrcard{display:flex;gap:12px;align-items:flex-start;margin:10px 0;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.qrbox{flex:none;background:#fff;line-height:0;border:1px solid var(--line)}
+.qrbox svg{width:112px;height:112px;display:block}
+.qrinfo{min-width:0}.qrinfo p{margin:2px 0;font-size:13px;font-weight:400}.qrinfo p.m{color:var(--mute);font-size:12px}
+.badge .qrinfo p.m{color:inherit}
+"""
+JS = r'''/* ---- Mini QR (<1 cm): QR Version 2/3, ECC L, byte mode; crisp vector PDF/SVG, #000000 on #FFFFFF ---- */
+var QR_MM=8.5,QR_QZ=2,QR_CAP={2:32,3:53},QR_CW={2:[34,10],3:[55,15]};   // symbol 8.5 mm, white quiet zone 2 mm (>= 1.5 mm)
+function qrEnc(text){
+var by=Array.prototype.slice.call(new TextEncoder().encode(text)),v=by.length<=QR_CAP[2]?2:by.length<=QR_CAP[3]?3:0,i,j,k;
+if(!v)throw new Error('Mini QR not available: this URL is '+by.length+' bytes; a 29×29 symbol holds at most '+QR_CAP[3]+'.');
+var n=17+4*v,dc=QR_CW[v][0],ec=QR_CW[v][1],bits=[];
+function put(x,len){for(var b=len-1;b>=0;b--)bits.push((x>>b)&1)}
+put(4,4);put(by.length,8);by.forEach(function(b){put(b,8)});
+put(0,Math.min(4,dc*8-bits.length));while(bits.length%8)bits.push(0);
+for(k=0;bits.length<dc*8;k++)put(k%2?0x11:0xEC,8);
+var cw=[];for(i=0;i<dc;i++){var bv=0;for(j=0;j<8;j++)bv=bv<<1|bits[i*8+j];cw.push(bv)}
+/* Reed-Solomon over GF(256), polynomial 0x11D */
+var ex=[],lg=[],x=1;for(i=0;i<255;i++){ex[i]=x;lg[x]=i;x<<=1;if(x&256)x^=0x11d}for(i=255;i<512;i++)ex[i]=ex[i-255];
+var mul=function(a,b){return a&&b?ex[lg[a]+lg[b]]:0},g=[1];
+for(i=0;i<ec;i++){var ng=[];for(j=0;j<=g.length;j++)ng.push(0);for(j=0;j<g.length;j++){ng[j]^=g[j];ng[j+1]^=mul(g[j],ex[i])}g=ng}
+var rem=[];for(i=0;i<ec;i++)rem.push(0);
+cw.forEach(function(d){var f=d^rem[0];rem.shift();rem.push(0);if(f)for(var q=0;q<ec;q++)rem[q]^=mul(g[q+1],f)});
+cw=cw.concat(rem);
+var all=[];cw.forEach(function(c){for(var b=7;b>=0;b--)all.push((c>>b)&1)});for(i=0;i<7;i++)all.push(0);   // 7 remainder bits (V2, V3)
+/* function patterns */
+var M=[],F=[];for(i=0;i<n;i++){M.push([]);F.push([]);for(j=0;j<n;j++){M[i].push(0);F[i].push(0)}}
+function sf(r,c,d){M[r][c]=d?1:0;F[r][c]=1}
+function finder(r0,c0){for(var dr=-1;dr<=7;dr++)for(var dq=-1;dq<=7;dq++){var r=r0+dr,c=c0+dq;if(r<0||c<0||r>=n||c>=n)continue;
+ sf(r,c,dr>=0&&dr<=6&&dq>=0&&dq<=6&&(dr==0||dr==6||dq==0||dq==6||(dr>=2&&dr<=4&&dq>=2&&dq<=4)))}}
+finder(0,0);finder(0,n-7);finder(n-7,0);
+for(i=8;i<n-8;i++){sf(6,i,i%2==0);sf(i,6,i%2==0)}
+for(i=-2;i<=2;i++)for(j=-2;j<=2;j++)sf(n-7+i,n-7+j,Math.max(Math.abs(i),Math.abs(j))!=1);   // alignment pattern
+sf(n-8,8,1);   // dark module
+function drawFmt(mask){var d=(1<<3)|mask,r=d<<10,b;for(b=14;b>=10;b--)if((r>>b)&1)r^=0x537<<(b-10);
+ var bt=((d<<10)|r)^0x5412,gb=function(z){return(bt>>z)&1},q;       // ECC level L = 01
+ for(q=0;q<=5;q++)sf(q,8,gb(q));sf(7,8,gb(6));sf(8,8,gb(7));sf(8,7,gb(8));for(q=9;q<15;q++)sf(8,14-q,gb(q));
+ for(q=0;q<8;q++)sf(8,n-1-q,gb(q));for(q=8;q<15;q++)sf(n-15+q,8,gb(q))}
+drawFmt(0);
+/* data placement (zig-zag) */
+var idx=0,up=true;
+for(var cl=n-1;cl>0;cl-=2){if(cl==6)cl--;for(var tt=0;tt<n;tt++){var r=up?n-1-tt:tt;for(var d2=0;d2<2;d2++){var c=cl-d2;if(!F[r][c])M[r][c]=idx<all.length?all[idx++]:0}}up=!up}
+/* masking: pick the lowest-penalty mask */
+var MF=[function(r,c){return(r+c)%2==0},function(r,c){return r%2==0},function(r,c){return c%3==0},function(r,c){return(r+c)%3==0},
+ function(r,c){return(Math.floor(r/2)+Math.floor(c/3))%2==0},function(r,c){return r*c%2+r*c%3==0},function(r,c){return(r*c%2+r*c%3)%2==0},function(r,c){return((r+c)%2+r*c%3)%2==0}];
+function pen(A){var s=0,r,c,dark=0,run,line,cur,prv,m1,m2,dir;
+ for(r=0;r<n;r++)for(c=0;c<n;c++)dark+=A[r][c];
+ for(dir=0;dir<2;dir++)for(r=0;r<n;r++){run=1;line='';for(c=0;c<n;c++){cur=dir?A[c][r]:A[r][c];line+=cur;if(c>0){prv=dir?A[c-1][r]:A[r][c-1];if(cur==prv){run++;if(run==5)s+=3;else if(run>5)s++}else run=1}}
+  m1=line.match(/10111010000/g);m2=line.match(/00001011101/g);s+=40*((m1?m1.length:0)+(m2?m2.length:0))}
+ for(r=0;r<n-1;r++)for(c=0;c<n-1;c++)if(A[r][c]==A[r][c+1]&&A[r][c]==A[r+1][c]&&A[r][c]==A[r+1][c+1])s+=3;
+ return s+10*Math.floor(Math.abs(dark*100/(n*n)-50)/5)}
+var base=M.map(function(row){return row.slice()}),best=null,bs=1e9;
+for(var mk=0;mk<8;mk++){M=base.map(function(row){return row.slice()});
+ for(var rr=0;rr<n;rr++)for(var cc=0;cc<n;cc++)if(!F[rr][cc]&&MF[mk](rr,cc))M[rr][cc]^=1;
+ drawFmt(mk);var sc=pen(M);if(sc<bs){bs=sc;best=M.map(function(row){return row.slice()})}}
+return{n:n,v:v,M:best,len:by.length}}
+function qrRuns(q,fn){for(var r=0;r<q.n;r++)for(var c=0;c<q.n;c++){if(!q.M[r][c])continue;var e=c;while(e<q.n&&q.M[r][e])e++;fn(r,c,e-c);c=e-1}}
+function qrSvg(t){var q=qrEnc(surl(t)),m=QR_MM/q.n,T=QR_MM+2*QR_QZ,d='',f=function(x){return x.toFixed(5)};
+qrRuns(q,function(r,c,w){d+='M'+f(QR_QZ+c*m)+' '+f(QR_QZ+r*m)+'h'+f(w*m)+'v'+f(m)+'h-'+f(w*m)+'z'});
+return '<svg xmlns="http://www.w3.org/2000/svg" width="'+T+'mm" height="'+T+'mm" viewBox="0 0 '+T+' '+T+'" shape-rendering="crispEdges"><rect width="'+T+'" height="'+T+'" fill="#FFFFFF"/><path d="'+d+'" fill="#000000"/></svg>'}
+function qrPdf(t){var q=qrEnc(surl(t)),k=72/25.4,m=QR_MM/q.n*k,z=QR_QZ*k,T=(QR_MM+2*QR_QZ)*k,f=function(x){return x.toFixed(4)},
+ s='1 1 1 rg 0 0 '+f(T)+' '+f(T)+' re f 0 0 0 rg ';
+qrRuns(q,function(r,c,w){s+=f(z+c*m)+' '+f(T-z-(r+1)*m)+' '+f(w*m)+' '+f(m)+' re '});s+='f';
+var o=['<</Type/Catalog/Pages 2 0 R>>','<</Type/Pages/Kids[3 0 R]/Count 1>>','<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+f(T)+' '+f(T)+']/Contents 4 0 R/Resources<<>>>>','<</Length '+s.length+'>>\nstream\n'+s+'\nendstream'],
+ out='%PDF-1.4\n',off=[];
+o.forEach(function(b,i){off.push(out.length);out+=(i+1)+' 0 obj\n'+b+'\nendobj\n'});
+var xr=out.length;out+='xref\n0 '+(o.length+1)+'\n0000000000 65535 f \n';off.forEach(function(p){out+=('0000000000'+p).slice(-10)+' 00000 n \n'});
+out+='trailer\n<</Size '+(o.length+1)+'/Root 1 0 R>>\nstartxref\n'+xr+'\n%%EOF';return new Blob([out],{type:'application/pdf'})}
+function qrBtn(t){return E('button',{class:'btn',onclick:function(){try{dlf(slug(t)+'_miniQR_8.5mm.pdf',qrPdf(t))}catch(e){msg(e.message)}}},'Download Mini QR (<1 cm)')}
+function qrCard(t){var box=E('div',{class:'qrbox'}),info=E('div',{class:'qrinfo'}),card=E('div',{class:'qrcard','data-qr-url':surl(t)},box,info),Z=QR_MM+2*QR_QZ;
+try{var q=qrEnc(surl(t));box.innerHTML=qrSvg(t);
+ info.append(E('p',null,E('b',null,'Mini QR (<1 cm) · encoded URL')),E('p',null,E('code',null,surl(t))),
+  E('p',{class:'m'},'Printed size: '+QR_MM+' mm × '+QR_MM+' mm ('+Z+' × '+Z+' mm incl. '+QR_QZ+' mm white quiet zone)'),
+  E('p',{class:'m'},'QR version '+q.v+' ('+q.n+'×'+q.n+' modules) · ECC L · module '+(QR_MM/q.n).toFixed(3)+' mm · #000000 on #FFFFFF'),
+  E('div',{class:'tools'},E('button',{class:'btn',onclick:function(){dlf(slug(t)+'_miniQR_8.5mm.svg',new Blob([qrSvg(t)],{type:'image/svg+xml'}))}},'Mini QR SVG')))}
+catch(e){info.append(E('p',null,e.message))}
+return card}
+'''
+
+edits = [
+ ("</style></head>", CSS + "</style></head>"),
+ ("'Barcode download')}\n", "'Barcode download')}\n" + JS),
+ ("'Open'),xlsxBtn(t),pdfBtn(t))", "'Open'),xlsxBtn(t),pdfBtn(t),qrBtn(t))"),
+ ("compact?'Full view':'Compact view'),xlsxBtn(t),pdfBtn(t)));", "compact?'Full view':'Compact view'),xlsxBtn(t),pdfBtn(t),qrBtn(t)));v.append(qrCard(t));"),
+ ("badge.append(E('div',{class:'tools'},E('a',{class:'btn',href:'#'+key(t)},'Open table'),pdfBtn(t),xlsxBtn(t)))",
+  "badge.append(qrCard(t),E('div',{class:'tools'},E('a',{class:'btn',href:'#'+key(t)},'Open table'),pdfBtn(t),qrBtn(t),xlsxBtn(t)))"),
+]
+for old, new in edits:
+    n = h.count(old)
+    if n != 1: sys.exit(f"Anchor found {n} times (expected 1): {old[:70]!r}")
+    h = h.replace(old, new, 1)
+dst.write_text(h, encoding="utf-8"); print("patched ->", dst, len(h), "bytes")
