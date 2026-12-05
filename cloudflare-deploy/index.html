@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Precipitant Plate Tables - Cherezov Lab</title><script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><style>:root{--bg:#f6f8fb;--card:#fff;--ink:#1b2733;--mute:#5a6b7d;--line:#d5dde6;--navy:#17365d;--tint:#e8eef5;--sel:#17365d;--selink:#fff;--ring:#1f6feb;
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Precipitant Plate Tables - Cherezov Lab</title><script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script><style>:root{--bg:#f6f8fb;--card:#fff;--ink:#1b2733;--mute:#5a6b7d;--line:#d5dde6;--navy:#17365d;--tint:#e8eef5;--sel:#17365d;--selink:#fff;--ring:#1f6feb;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161d;--card:#18212b;--ink:#e6edf3;--mute:#93a4b5;--line:#2c3947;--navy:#0d2342;--tint:#22303f;--sel:#6ea8ff;--selink:#10161d;--ring:#6ea8ff;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#10161d;--card:#18212b;--ink:#e6edf3;--mute:#93a4b5;--line:#2c3947;--navy:#0d2342;--tint:#22303f;--sel:#6ea8ff;--selink:#10161d;--ring:#6ea8ff;color-scheme:dark}
@@ -7,16 +7,15 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 [hidden]{display:none!important}
-header{background:var(--navy);color:#fff;padding:14px}
+header{background:var(--navy);color:#fff;padding:8px 14px}
 h1{margin:0;font-size:20px}
 header p{margin:4px 0 0;font-size:13px;opacity:.85}
-main{padding:12px;max-width:1200px;margin:0 auto;padding-bottom:84px}
-.tools{display:flex;gap:8px;margin-bottom:10px}
+main{padding:8px 12px;max-width:1200px;margin:0 auto;padding-bottom:84px}
+.tools{display:flex;gap:8px;margin-bottom:6px}
 .btn{padding:9px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;font:inherit;font-weight:600;font-size:14px}
 .btn.pri,.btn[aria-pressed="true"]{background:var(--sel);color:var(--selink);border-color:var(--sel)}
 .btn:disabled{opacity:.45}
-.card,.chips{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
-.chips p{margin:2px 0;font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
 .well{font-size:20px;font-weight:700;margin:0 0 6px}
 .r{display:flex;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
 .r small{color:var(--mute);min-width:64px;font-size:12px;padding-top:2px}
@@ -28,22 +27,20 @@ input.u{width:70px;flex:none}
 .rg{display:flex;gap:8px;align-items:center;margin:6px 0}.rg small{min-width:58px;color:var(--mute);font-size:12px}
 details{margin-top:10px}summary{cursor:pointer;font-weight:600;font-size:14px}
 .msg{min-height:1.2em;margin:0 0 8px;font-size:14px;color:var(--mute)}
-.tw{overflow:auto;max-height:66vh;border:1px solid var(--line);border-radius:10px;background:var(--card);-webkit-overflow-scrolling:touch}
-table{border-collapse:separate;border-spacing:0;font-size:12px}
-th,td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;white-space:pre-line;min-width:190px;line-height:1.4}
-table.compact th,table.compact td{min-width:74px}
-thead th{position:sticky;top:0;background:var(--navy);color:#fff;text-align:center;z-index:2}
-tbody th{position:sticky;left:0;background:var(--tint);text-align:center;min-width:34px;z-index:1;font-size:14px}
-thead th.corner{left:0;z-index:3;min-width:34px;padding:8px 4px}
-table.compact tbody th,table.compact thead th.corner{min-width:34px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card);-webkit-overflow-scrolling:touch}
+table{border-collapse:separate;border-spacing:0;font-size:10.5px}
+th,td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:2px 5px;text-align:left;vertical-align:top;white-space:pre;line-height:1.2}
+thead th{background:var(--navy);color:#fff;text-align:center;font-size:11px}
+tbody th{position:sticky;left:0;background:var(--tint);text-align:center;min-width:26px;z-index:1;font-size:12px}
+thead th.corner{position:sticky;left:0;z-index:3;min-width:26px;padding:2px 4px}
 td{cursor:pointer}td:focus{outline:2px solid var(--ring);outline-offset:-2px}
 td.sel{background:var(--tint);box-shadow:inset 0 0 0 2px var(--sel)}
 .hint{color:var(--mute);font-size:12px;text-align:center;margin:8px 0 0}
 .bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;align-items:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);z-index:10}
 .bar .st{flex:1;font-weight:600;font-size:14px}
 
-h2{margin:4px 0 10px;font-size:20px}
-nav{display:flex;gap:6px;margin-top:10px}
+h2{margin:2px 0 6px;font-size:20px}
+nav{display:flex;gap:6px;margin-top:6px}
 nav a{color:#fff;text-decoration:none;padding:7px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.35);font-size:14px;font-weight:600}
 nav a[aria-current="true"]{background:#fff;color:var(--navy)}
 a{color:var(--ring)}.btn{text-decoration:none;display:inline-block}
@@ -65,7 +62,7 @@ var BARCODE_HOST=window.location.host;                      // text in the barco
 var $=function(s){return document.querySelector(s)};
 function E(t,p){var e=document.createElement(t);p=p||{};for(var k in p){var v=p[k];if(k==='class')e.className=v;else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),v);else if(v===true)e.setAttribute(k,'');else if(v!==false&&v!=null)e.setAttribute(k,v)}
 for(var i=2;i<arguments.length;i++)[].concat(arguments[i]).forEach(function(c){if(c!=null)e.append(c instanceof Node?c:String(c))});return e}
-var ST=JSON.parse($('#state').textContent),compact=false,busy=false,vpw='',loaded=false;
+var ST=JSON.parse($('#state').textContent),busy=false,vpw='',loaded=false;
 var ROWS='ABCDEFGH'.split(''),P='212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 221312 231212 112232 122132 122231 113222 123122 123221 223211 221132 221231 213212 223112 312131 311222 321122 321221 312212 322112 322211 212123 212321 232121 111323 131123 131321 112313 132113 132311 211313 231113 231311 112133 112331 132131 113123 113321 133121 313121 211331 231131 213113 213311 213131 311123 311321 331121 312113 312311 332111 314111 221411 431111 111224 111422 121124 121421 141122 141221 112214 112412 122114 122411 142112 142211 241211 221114 413111 241112 134111 111242 121142 121241 114212 124112 124211 411212 421112 421211 212141 214121 412121 111143 111341 131141 114113 114311 411113 411311 113141 114131 311141 411131 211412 211214 211232 2331112'.split(' ');
 function c128(s){var v=[104],i,c;for(i=0;i<s.length;i++)v.push(s.charCodeAt(i)-32);c=v[0];for(i=1;i<v.length;i++)c+=i*v[i];v.push(c%103,106);return v.map(function(x){return P[x]}).join('')}
 var fmt=function(v){return v==null||v===''||isNaN(v)?'[missing]':String(Number(v))};
@@ -81,23 +78,114 @@ var A62='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
 function nslug(){var s,b,i;do{s='';for(i=0;i<4;i++){do{b=crypto.getRandomValues(new Uint8Array(1))[0]}while(b>=248);s+=A62[b%62]}}while(ST.tables.some(function(x){return x.slug===s}));return s}
 function msg(t){$('#msg').textContent=t||''}
 function dlf(name,data){var u=URL.createObjectURL(data instanceof Blob?data:new Blob([data])),a=E('a',{href:u,download:name});document.body.append(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}
-/* ---- Excel (adds a live-formula Combined tab to the uploaded workbook) ---- */
+/* ---- Excel helpers ---- */
 function colL(n){var s='';while(n>0){var m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s}
-function mkX(t){
-if(t.xl){var b=atob(t.xl),u=new Uint8Array(b.length);for(var q=0;q<b.length;q++)u[q]=b.charCodeAt(q);return u}
-var wb=XLSX.read(t.src,{type:'base64'}),n=t.reagents.length,w={},K=28,b0=t.blocks[0];
-function put(a,v,f){w[a]={t:typeof v==='number'?'n':'s',v:v};if(f)w[a].f=f}
-put('A1','Combined: '+t.name);put('A4','Well');
-for(var j=0;j<12;j++)put(colL(2+j)+'4',j+1,'Plate!'+colL(b0+1+j)+'7');
-t.reagents.forEach(function(r,k){var pr=2+k,rr=K+2+k;put('B'+rr,r.label,'Plate!A'+pr);
-put('C'+rr,suf(r)+' '+r.name,'IF(Plate!$D$'+pr+'="%","%"," "&IF(Plate!$D$'+pr+'="","M",Plate!$D$'+pr+'))&" "&IF(Plate!$B$'+pr+'<>"",Plate!$B$'+pr+',Plate!$A$'+pr+')');
-put('D'+rr,r.name==='None'?'No':'Yes','IF(Plate!$B$'+pr+'="None","No","Yes")')});
-put('B'+K,'Stock reagent labels (linked to Plate)');
-ROWS.forEach(function(r,i){put('A'+(5+i),r,'Plate!A'+(8+i));for(var j=0;j<12;j++){var id=r+(j+1),parts=t.blocks.map(function(b,k){var ref='Plate!'+colL(b+1+j)+(8+i),rr=K+2+k;return 'IF($D$'+rr+'="No","",IF('+ref+'="","[missing]",IF('+ref+'=0,"",ROUND('+ref+',6)&$C$'+rr+')))'});
-put(colL(2+j)+(5+i),lines(t,id).join('\n'),'_xlfn.TEXTJOIN(CHAR(10),TRUE,'+parts.join(',')+')')}});
-put('A25','ID');put('B25',t.id);put('A26','Link');put('B26',surl(t));w.B26.l={Target:surl(t)};put('A27','Barcode');put('B27',btxt(t));
-w['!ref']='A1:M'+(K+n+3);w['!cols']=[{wch:8}].concat(Array(12).fill({wch:32}));
-wb.SheetNames.push('Combined');wb.Sheets.Combined=w;return new Uint8Array(XLSX.write(wb,{bookType:'xlsx',type:'array'}))}
+/* ---- Excel: the uploaded workbook (Plate tab untouched) + a 'Combined Plate' tab formatted like the lab's example, with live formulas, barcode and Mini QR images ---- */
+function xe(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function xre(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+function b64u8(b){var s=atob(b),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
+function pngU8(cv){return b64u8(cv.toDataURL('image/png').split(',')[1])}
+function barcodePng(t){var code=c128(btxt(t)),px=3,qz=10,bh=90,mods=0,i,x,bar=true;for(i=0;i<code.length;i++)mods+=+code[i];
+var W=(mods+2*qz)*px,cv=document.createElement('canvas');cv.width=W;cv.height=bh;var c=cv.getContext('2d');
+c.fillStyle='#FFFFFF';c.fillRect(0,0,W,bh);c.fillStyle='#000000';x=qz*px;
+for(i=0;i<code.length;i++){var w=+code[i]*px;if(bar)c.fillRect(x,0,w,bh);x+=w;bar=!bar}
+return{u8:pngU8(cv),mmW:(mods+2*qz)*0.25,mmH:15}}   // 0.25 mm per module
+function qrPng(t){var q=qrEnc(qurl(t)),px=8,z=Math.ceil(QR_QZ/(QR_MM/q.n)),N=q.n+2*z,cv=document.createElement('canvas');cv.width=cv.height=N*px;
+var c=cv.getContext('2d');c.fillStyle='#FFFFFF';c.fillRect(0,0,N*px,N*px);c.fillStyle='#000000';
+qrRuns(q,function(r,cc,w){c.fillRect((z+cc)*px,(z+r)*px,w*px,px)});
+return{u8:pngU8(cv),mm:N*QR_MM/q.n}}                  // symbol stays 8.5 mm; the image adds the white quiet zone
+async function mkX(t){
+if(t.xl)return b64u8(t.xl);
+if(!t.src)throw new Error('No source workbook is stored for this table.');
+var JZ=window.JSZip;if(!JZ)throw new Error('The zip library did not load.');
+var z=await JZ.loadAsync(b64u8(t.src)),rd=async function(p){var f=z.file(p);return f?await f.async('string'):null};
+var wbx=await rd('xl/workbook.xml'),rel=await rd('xl/_rels/workbook.xml.rels'),ct=await rd('[Content_Types].xml'),sty=await rd('xl/styles.xml');
+if(!wbx||!rel||!ct||!sty)throw new Error('The stored workbook is not a valid .xlsx file.');
+var rmPart=function(p){z.remove(p);ct=ct.replace(new RegExp('<Override\\b[^>]*PartName="/'+xre(p)+'"[^>]*/>'),'')};
+/* remove any earlier 'Combined Plate' / 'Combined' tab (and its drawing/images) so the new one replaces it */
+var TAB='Combined Plate',gone=[],ni;
+for(ni=0;ni<2;ni++){var nm=ni?'Combined':TAB,old=wbx.match(new RegExp('<sheet\\b[^>]*\\bname="'+nm+'"[^>]*/>'));if(!old)continue;
+ var orid=(old[0].match(/r:id="([^"]+)"/)||[])[1],rm=orid&&rel.match(new RegExp('<Relationship\\b[^>]*\\bId="'+orid+'"[^>]*/>'));
+ wbx=wbx.replace(old[0],'').replace(new RegExp('<definedName\\b[^>]*>[^<]*\'?'+nm+'\'?![^<]*</definedName>','g'),'');
+ if(rm){rel=rel.replace(rm[0],'');var tg=(rm[0].match(/Target="([^"]+)"/)||[])[1];
+  if(tg){var sp='xl/'+tg.replace(/^\/?(xl\/)?/,''),rp0=sp.replace(/([^/]+)$/,'_rels/$1.rels'),srl=await rd(rp0);
+   if(srl){(srl.match(/Target="\.\.\/drawings\/[^"]+"/g)||[]).forEach(function(m){gone.push('xl/drawings/'+m.match(/drawings\/([^"]+)"/)[1])});z.remove(rp0)}
+   rmPart(sp)}}}
+var media=[];
+for(var gi=0;gi<gone.length;gi++){var dr=gone[gi],drr=dr.replace(/([^/]+)$/,'_rels/$1.rels'),dx=await rd(drr);
+ if(dx)(dx.match(/Target="\.\.\/media\/[^"]+"/g)||[]).forEach(function(m){media.push('xl/media/'+m.match(/media\/([^"]+)"/)[1])});
+ z.remove(drr);rmPart(dr)}
+if(media.length){var others='',rf=z.file(/\.rels$/);for(var ri=0;ri<rf.length;ri++)others+=await rf[ri].async('string');
+ media.forEach(function(mp){if(others.indexOf(mp.replace('xl/media/','media/'))<0)rmPart(mp)})}
+/* calcChain would list cells of the removed sheet; Excel rebuilds it */
+if(z.file('xl/calcChain.xml')){rmPart('xl/calcChain.xml');rel=rel.replace(/<Relationship\b[^>]*calcChain[^>]*\/>/,'')}
+var mx=function(re,src){var m,r=0,g=new RegExp(re,'g');while((m=g.exec(src)))r=Math.max(r,+m[1]);return r};
+var names=Object.keys(z.files).join('\n'),sid=mx('sheetId="(\\d+)"',wbx)+1,rid='rId'+(mx('Id="rId(\\d+)"',rel)+1),
+ sn=mx('xl/worksheets/sheet(\\d+)\\.xml',names)+1,dn=mx('xl/drawings/drawing(\\d+)\\.xml',names)+1,mn=mx('xl/media/image(\\d+)\\.',names)+1,
+ pos=(wbx.match(/<sheet\b/g)||[]).length;
+/* styles (same look as the example: navy title/header, pale-blue well labels, thin #CBD5E1 grid, wrapped cells) */
+function addS(tag,xml){var m=sty.match(new RegExp('<'+tag+'\\b[^>]*count="(\\d+)"[^>]*>'));if(!m)throw new Error('The stored workbook has no '+tag+' table.');var i=+m[1];
+ sty=sty.replace(m[0],m[0].replace(/count="\d+"/,'count="'+(i+1)+'"')).replace('</'+tag+'>',xml+'</'+tag+'>');return i}
+var F=function(b,sz,col){return addS('fonts','<font>'+(b?'<b/>':'')+'<sz val="'+sz+'"/><color '+col+'/><name val="Calibri"/><family val="2"/></font>')},
+ fTitle=F(1,20,'rgb="FFFFFFFF"'),fSub=F(0,11,'rgb="FF44546A"'),fHead=F(1,11,'rgb="FFFFFFFF"'),fBold=F(1,11,'theme="1"'),fCell=F(0,11,'theme="1"'),
+ pNavy=addS('fills','<fill><patternFill patternType="solid"><fgColor rgb="FF17365D"/><bgColor indexed="64"/></patternFill></fill>'),
+ pTint=addS('fills','<fill><patternFill patternType="solid"><fgColor rgb="FFE8EEF5"/><bgColor indexed="64"/></patternFill></fill>'),
+ bd='<color rgb="FFCBD5E1"/>',bGrid=addS('borders','<border><left style="thin">'+bd+'</left><right style="thin">'+bd+'</right><top style="thin">'+bd+'</top><bottom style="thin">'+bd+'</bottom><diagonal/></border>'),
+ X=function(font,fill,border,al){return addS('cellXfs','<xf numFmtId="0" fontId="'+font+'" fillId="'+fill+'" borderId="'+border+'" xfId="0" applyFont="1"'+(fill?' applyFill="1"':'')+(border?' applyBorder="1"':'')+(al?' applyAlignment="1">'+al+'</xf>':'/>'))},
+ sTitle=X(fTitle,pNavy,0),sSub=X(fSub,0,0),sHead=X(fHead,pNavy,0,'<alignment horizontal="center"/>'),sRow=X(fBold,pTint,0,'<alignment horizontal="center"/>'),
+ sCell=X(fCell,0,bGrid,'<alignment horizontal="left" vertical="center" wrapText="1"/>');
+/* Combined Plate sheet: every cell links to Plate */
+var R={},use=[];t.reagents.forEach(function(r,k){if(r.name!=='None')use.push(k)});
+var words=['zero','one','two','three','four','five','six','seven','eight','nine','ten'],cnt=use.length;
+function cx(col,row,v,f,s){var a=colL(col)+row,st=s?' s="'+s+'"':'',fx=f?'<f>'+xe(f)+'</f>':'',x;
+ if(v===null)x='<c r="'+a+'"'+st+'/>';
+ else if(typeof v==='number')x='<c r="'+a+'"'+st+'>'+fx+'<v>'+v+'</v></c>';
+ else if(f)x='<c r="'+a+'"'+st+' t="str">'+fx+'<v>'+xe(v)+'</v></c>';
+ else x='<c r="'+a+'"'+st+' t="inlineStr"><is><t xml:space="preserve">'+xe(v)+'</t></is></c>';
+ (R[row]=R[row]||[]).push([col,x])}
+cx(1,1,'Combined 96-well plate',null,sTitle);for(var c0=2;c0<=13;c0++)cx(c0,1,null,null,sTitle);
+cx(1,2,'Linked target concentrations and stock reagent names from Plate. Each cell lists all '+(words[cnt]||cnt)+' reagents.',null,sSub);
+cx(1,3,'Edit Plate to update this sheet.',null,sSub);
+cx(1,5,'Well',null,sHead);for(var j=0;j<12;j++)cx(2+j,5,j+1,null,sHead);
+var lineF=function(k,ref){var pr=2+k;return 'IF('+ref+'="","[Missing concentration]",TEXT('+ref+',"General"))&IF(Plate!$D$'+pr+'="%","%"," "&IF(Plate!$D$'+pr+'="","M",Plate!$D$'+pr+'))&" "&IF(Plate!$B$'+pr+'<>"",Plate!$B$'+pr+',Plate!$A$'+pr+')'};
+var cv=function(v){return v==null||v===''||isNaN(v)?'[Missing concentration]':String(Number(v))},ht={1:34.05,2:24,3:24,5:24};
+ROWS.forEach(function(L,i){var rr=6+i;cx(1,rr,L,'Plate!A'+(8+i),sRow);ht[rr]=15*Math.max(cnt,1)+30;
+ for(var j2=0;j2<12;j2++){var id=L+(j2+1),f=use.map(function(k){return lineF(k,'Plate!'+colL(t.blocks[k]+1+j2)+(8+i))}).join('&CHAR(10)&'),
+  v=use.map(function(k){return cv(t.conc[id][k])+suf(t.reagents[k])+' '+t.reagents[k].name}).join('\n');
+  cx(2+j2,rr,v,f||'""',sCell)}});
+cx(2,15,'Barcode (Code 128): '+btxt(t),null,sSub);cx(4,15,'Mini QR (prints '+QR_MM.toFixed(1)+' mm x '+QR_MM.toFixed(1)+' mm at 100%): '+qurl(t),null,sSub);
+var rows=Object.keys(R).map(Number).sort(function(a,b){return a-b}).map(function(r){
+ R[r].sort(function(a,b){return a[0]-b[0]});return '<row r="'+r+'"'+(ht[r]?' ht="'+ht[r]+'" customHeight="1"':'')+'>'+R[r].map(function(c){return c[1]}).join('')+'</row>'}).join('');
+var NS='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+var sheet='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="'+NS+'"><dimension ref="A1:M15"/><sheetViews><sheetView zoomScale="40" zoomScaleNormal="40" workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="14.4"/>'
+ +'<cols><col min="1" max="1" width="7.44140625" customWidth="1"/><col min="2" max="13" width="40.77734375" customWidth="1"/></cols><sheetData>'+rows+'</sheetData>'
+ +'<mergeCells count="3"><mergeCell ref="A1:M1"/><mergeCell ref="A2:M2"/><mergeCell ref="A3:M3"/></mergeCells>'
+ +'<pageMargins left="0.7" right="0.7" top="0.75" bottom="0.75" header="0.3" footer="0.3"/><pageSetup orientation="landscape"/><drawing r:id="rId1"/></worksheet>';
+/* images: barcode + Mini QR at true physical size, below the table */
+var bc=barcodePng(t),qr=qrPng(t),E36=36000;
+function pic(id,name,descr,rid2,col,row,mmW,mmH){var cx2=Math.round(mmW*E36),cy=Math.round(mmH*E36);
+ return '<xdr:oneCellAnchor><xdr:from><xdr:col>'+col+'</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>'+row+'</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from><xdr:ext cx="'+cx2+'" cy="'+cy+'"/>'
+ +'<xdr:pic><xdr:nvPicPr><xdr:cNvPr id="'+id+'" name="'+name+'" descr="'+xe(descr).replace(/"/g,'&quot;')+'"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr>'
+ +'<xdr:blipFill><a:blip r:embed="'+rid2+'"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill><xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="'+cx2+'" cy="'+cy+'"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:oneCellAnchor>'}
+var drawing='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="'+NS+'">'
+ +pic(2,'Barcode','Code 128 barcode '+btxt(t),'rId1',1,15,bc.mmW,bc.mmH)+pic(3,'Mini QR','Mini QR code '+qurl(t),'rId2',3,15,qr.mm,qr.mm)+'</xdr:wsDr>';
+var RT='http://schemas.openxmlformats.org/officeDocument/2006/relationships',PK='http://schemas.openxmlformats.org/package/2006/relationships';
+z.file('xl/worksheets/sheet'+sn+'.xml',sheet);
+z.file('xl/worksheets/_rels/sheet'+sn+'.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="'+PK+'"><Relationship Id="rId1" Type="'+RT+'/drawing" Target="../drawings/drawing'+dn+'.xml"/></Relationships>');
+z.file('xl/drawings/drawing'+dn+'.xml',drawing);
+z.file('xl/drawings/_rels/drawing'+dn+'.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="'+PK+'"><Relationship Id="rId1" Type="'+RT+'/image" Target="../media/image'+mn+'.png"/><Relationship Id="rId2" Type="'+RT+'/image" Target="../media/image'+(mn+1)+'.png"/></Relationships>');
+z.file('xl/media/image'+mn+'.png',bc.u8);z.file('xl/media/image'+(mn+1)+'.png',qr.u8);
+if(!/Extension="png"/i.test(ct))ct=ct.replace(/<Types\b[^>]*>/,'$&<Default Extension="png" ContentType="image/png"/>');
+ct=ct.replace('</Types>','<Override PartName="/xl/worksheets/sheet'+sn+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/drawings/drawing'+dn+'.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/></Types>');
+wbx=wbx.replace('</sheets>','<sheet xmlns:r="'+NS+'" name="'+TAB+'" sheetId="'+sid+'" r:id="'+rid+'"/></sheets>');
+var pa='<definedName name="_xlnm.Print_Area" localSheetId="'+pos+'">\''+TAB+'\'!$A$1:$M$13</definedName>';
+if(wbx.indexOf('</definedNames>')>=0)wbx=wbx.replace('</definedNames>',pa+'</definedNames>');
+else if(wbx.indexOf('<definedNames/>')>=0)wbx=wbx.replace('<definedNames/>','<definedNames>'+pa+'</definedNames>');
+else if(wbx.indexOf('</externalReferences>')>=0)wbx=wbx.replace('</externalReferences>','</externalReferences><definedNames>'+pa+'</definedNames>');
+else wbx=wbx.replace('</sheets>','</sheets><definedNames>'+pa+'</definedNames>');
+rel=rel.replace('</Relationships>','<Relationship Id="'+rid+'" Type="'+RT+'/worksheet" Target="worksheets/sheet'+sn+'.xml"/></Relationships>');
+z.file('xl/workbook.xml',wbx);z.file('xl/_rels/workbook.xml.rels',rel);z.file('[Content_Types].xml',ct);z.file('xl/styles.xml',sty);
+return await z.generateAsync({type:'uint8array',compression:'DEFLATE'})}
 /* ---- barcode PDF (Code 128, 0.508 mm bars, landscape letter) ---- */
 function mkPdf(t){var J=window.jspdf;if(!J)return null;var d=new J.jsPDF({orientation:'landscape',unit:'in',format:'letter'}),code=c128(btxt(t)),tot=0,i,x,bar=true;
 for(i=0;i<code.length;i++)tot+=+code[i];var m=0.02;x=(11-tot*m)/2;
@@ -105,10 +193,10 @@ d.setFontSize(28);d.text(t.name,5.5,1.6,{align:'center'});d.setFontSize(16);d.te
 for(i=0;i<code.length;i++){var w=+code[i]*m;if(bar)d.rect(x,2.8,w,1.8,'F');x+=w;bar=!bar}
 d.setFontSize(22);d.text(btxt(t),5.5,5.1,{align:'center'});return d.output('blob')}
 var slug=function(t){return t.name.replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'')};
-function xlsxBtn(t){return E('button',{class:'btn',onclick:function(){if(!t.xl&&!window.XLSX){msg('Excel library did not load.');return}dlf(slug(t)+'.xlsx',new Blob([mkX(t)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}))}},'Excel download')}
+function xlsxBtn(t){return E('button',{class:'btn',onclick:async function(){try{msg('');var u=await mkX(t);dlf(slug(t)+'.xlsx',new Blob([u],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}))}catch(e){msg(e.message||'Could not build the Excel file.')}}},'Excel download')}
 function pdfBtn(t){return E('button',{class:'btn',onclick:function(){var b=mkPdf(t);if(!b){msg('PDF library did not load.');return}dlf(slug(t)+'_barcode.pdf',b)}},'Barcode download')}
 /* ---- Mini QR (<1 cm): QR Version 2/3, ECC L, byte mode; crisp vector PDF/SVG, #000000 on #FFFFFF ---- */
-var QR_MM=5,QR_QZ=1.5,QR_CAP={2:32,3:53},QR_CW={2:[34,10],3:[55,15]};   // symbol 5.0 mm, white quiet zone 1.5 mm
+var QR_MM=8.5,QR_QZ=1.5,QR_CAP={2:32,3:53},QR_CW={2:[34,10],3:[55,15]};   // symbol 8.5 mm, white quiet zone 1.5 mm
 function qrEnc(text){
 var by=Array.prototype.slice.call(new TextEncoder().encode(text)),v=by.length<=QR_CAP[2]?2:by.length<=QR_CAP[3]?3:0,i,j,k;
 if(!v)throw new Error('Mini QR not available: this URL is '+by.length+' bytes; a 29×29 symbol holds at most '+QR_CAP[3]+'.');
@@ -161,34 +249,40 @@ function qrRuns(q,fn){for(var r=0;r<q.n;r++)for(var c=0;c<q.n;c++){if(!q.M[r][c]
 function qrSvg(t){var q=qrEnc(qurl(t)),m=QR_MM/q.n,T=QR_MM+2*QR_QZ,d='',f=function(x){return x.toFixed(5)};
 qrRuns(q,function(r,c,w){d+='M'+f(QR_QZ+c*m)+' '+f(QR_QZ+r*m)+'h'+f(w*m)+'v'+f(m)+'h-'+f(w*m)+'z'});
 return '<svg xmlns="http://www.w3.org/2000/svg" width="'+T+'mm" height="'+T+'mm" viewBox="0 0 '+T+' '+T+'" shape-rendering="crispEdges"><rect width="'+T+'" height="'+T+'" fill="#FFFFFF"/><path d="'+d+'" fill="#000000"/></svg>'}
-function qrPdf(t){var q=qrEnc(qurl(t)),k=72/25.4,m=QR_MM/q.n*k,z=QR_QZ*k,T=(QR_MM+2*QR_QZ)*k,f=function(x){return x.toFixed(4)},
- s='1 1 1 rg 0 0 '+f(T)+' '+f(T)+' re f 0 0 0 rg ';
-qrRuns(q,function(r,c,w){s+=f(z+c*m)+' '+f(T-z-(r+1)*m)+' '+f(w*m)+' '+f(m)+' re '});s+='f';
-var o=['<</Type/Catalog/Pages 2 0 R>>','<</Type/Pages/Kids[3 0 R]/Count 1>>','<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+f(T)+' '+f(T)+']/Contents 4 0 R/Resources<<>>>>','<</Length '+s.length+'>>\nstream\n'+s+'\nendstream'],
+function pdfS(s){return String(s).replace(/[^\x20-\x7e]/g,'?').replace(/([\\()])/g,'\\$1')}
+function qrPdf(t){var q=qrEnc(qurl(t)),k=72/25.4,f=function(x){return x.toFixed(3)},PW=612,PH=792,M=20*k,m=QR_MM/q.n*k,zq=QR_QZ*k,T=(QR_MM+2*QR_QZ)*k,
+ X0=M,Y0=PH-M-T,TX=X0+T+6*k,CY=Y0+T-5*k,sz=QR_MM.toFixed(1),
+ s='1 1 1 rg 0 0 '+PW+' '+PH+' re f 0 0 0 rg ';                       // US Letter, white page
+qrRuns(q,function(r,c,w){s+=f(X0+zq+c*m)+' '+f(Y0+T-zq-(r+1)*m)+' '+f(w*m)+' '+f(m)+' re '});s+='f ';   // QR modules: one vector path
+s+='BT /F2 11 Tf '+f(TX)+' '+f(CY)+' Td ('+sz+' mm \\327 '+sz+' mm \\227 Print at 100% Actual Size) Tj ET ';
+var by=CY-9*k;                                                         // 10 mm scale reference bar with end ticks
+s+=f(TX)+' '+f(by)+' '+f(10*k)+' '+f(0.8*k)+' re '+f(TX)+' '+f(by-1*k)+' '+f(0.3*k)+' '+f(2.8*k)+' re '+f(TX+10*k-0.3*k)+' '+f(by-1*k)+' '+f(0.3*k)+' '+f(2.8*k)+' re f ';
+s+='BT /F1 8 Tf '+f(TX+10*k+3*k)+' '+f(by-0.2*k)+' Td (10 mm scale reference) Tj ET ';
+s+='BT /F1 8 Tf '+f(TX)+' '+f(CY-16*k)+' Td (Encodes: '+pdfS(qurl(t))+') Tj 0 -11 Td (QR version '+q.v+' \\('+q.n+'x'+q.n+'\\) | ECC L | module '+(QR_MM/q.n).toFixed(3)+' mm | '+QR_QZ+' mm white quiet zone) Tj 0 -11 Td (Table: '+pdfS(t.name).slice(0,70)+') Tj ET';
+var o=['<</Type/Catalog/Pages 2 0 R>>','<</Type/Pages/Kids[3 0 R]/Count 1>>','<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+PW+' '+PH+']/Contents 4 0 R/Resources<</Font<</F1 5 0 R/F2 6 0 R>>>>>>','<</Length '+s.length+'>>\nstream\n'+s+'\nendstream',
+ '<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>','<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>'],
  out='%PDF-1.4\n',off=[];
 o.forEach(function(b,i){off.push(out.length);out+=(i+1)+' 0 obj\n'+b+'\nendobj\n'});
 var xr=out.length;out+='xref\n0 '+(o.length+1)+'\n0000000000 65535 f \n';off.forEach(function(p){out+=('0000000000'+p).slice(-10)+' 00000 n \n'});
 out+='trailer\n<</Size '+(o.length+1)+'/Root 1 0 R>>\nstartxref\n'+xr+'\n%%EOF';return new Blob([out],{type:'application/pdf'})}
-function qrBtn(t){return E('button',{class:'btn',onclick:function(){try{dlf(slug(t)+'_miniQR_5mm.pdf',qrPdf(t))}catch(e){msg(e.message)}}},'Download Mini QR (<1 cm)')}
+function qrBtn(t){return E('button',{class:'btn',onclick:function(){try{dlf(slug(t)+'_miniQR_8.5mm_letter.pdf',qrPdf(t))}catch(e){msg(e.message)}}},'Download Mini QR (<1 cm)')}
 function qrCard(t){var box=E('div',{class:'qrbox'}),info=E('div',{class:'qrinfo'}),card=E('div',{class:'qrcard','data-qr-url':qurl(t)},box,info),Z=QR_MM+2*QR_QZ;
 try{var q=qrEnc(qurl(t));box.innerHTML=qrSvg(t);
  info.append(E('p',null,E('b',null,'Mini QR (<1 cm) · encoded URL')),E('p',null,E('code',null,qurl(t))),
-  E('p',{class:'m'},'Printed size: '+QR_MM.toFixed(1)+' mm × '+QR_MM.toFixed(1)+' mm ('+Z.toFixed(1)+' × '+Z.toFixed(1)+' mm incl. '+QR_QZ+' mm white quiet zone)'),
+  E('p',{class:'m'},'Printed size: '+QR_MM.toFixed(1)+' mm × '+QR_MM.toFixed(1)+' mm ('+Z.toFixed(1)+' × '+Z.toFixed(1)+' mm incl. '+QR_QZ+' mm white quiet zone) · PDF is US Letter: print at 100%'),
   E('p',{class:'m'},'QR version '+q.v+' ('+q.n+'×'+q.n+' modules) · ECC L · module '+(QR_MM/q.n).toFixed(3)+' mm · #000000 on #FFFFFF'),
-  (QR_MM/q.n<0.29?E('p',{class:'m'},'Note: modules are under 0.29 mm at this size, so scan a printed copy to confirm your phone reads it.'):null),
-  E('div',{class:'tools'},E('button',{class:'btn',onclick:function(){dlf(slug(t)+'_miniQR_5mm.svg',new Blob([qrSvg(t)],{type:'image/svg+xml'}))}},'Mini QR SVG')))}
+  (QR_MM/q.n<0.29?E('p',{class:'m'},'Note: modules are under 0.29 mm at this size, so scan a printed copy to confirm your phone reads it.'):''),
+  E('div',{class:'tools'},E('button',{class:'btn',onclick:function(){dlf(slug(t)+'_miniQR_8.5mm.svg',new Blob([qrSvg(t)],{type:'image/svg+xml'}))}},'Mini QR SVG')))}
 catch(e){info.append(E('p',null,e.message))}
 return card}
 /* ---- views ---- */
 function vTables(v){v.append(E('h2',null,'Tables'));if(!ST.tables.length)v.append(E('p',{class:'hint'},loaded?'No tables yet. Use Upload a Table.':'Loading tables…'));
 ST.tables.slice().reverse().forEach(function(t){v.append(E('div',{class:'card'},E('p',{class:'well'},E('a',{href:'#'+key(t)},t.name)),E('p',{class:'hint l'},t.date+' · '+t.id+' · '+t.reagents.filter(function(r){return r.name!=='None'}).length+' reagents'),E('div',{class:'tools'},E('a',{class:'btn',href:'#'+key(t)},'Open'),xlsxBtn(t),pdfBtn(t),qrBtn(t))))})}
 function vTable(v,t){v.append(E('h2',null,t.name),E('p',{class:'hint l'},'Plate ID '+t.id+' · Short link '+btxt(t)));
-var vary=t.reagents.map(function(_,i){var s={};Object.keys(t.conc).forEach(function(k){s[fmt(t.conc[k][i])]=1});return Object.keys(s).length>1&&t.reagents[i].name!=='None'});
-v.append(E('div',{class:'tools'},E('button',{class:'btn','aria-pressed':String(compact),onclick:function(){compact=!compact;render()}},compact?'Full view':'Compact view'),xlsxBtn(t),pdfBtn(t),qrBtn(t)));v.append(qrCard(t));
-if(compact)v.append(E('div',{class:'chips'},E('p',null,E('b',null,'Each cell, top to bottom: '),t.reagents.filter(function(_,i){return vary[i]}).map(function(r){return r.name}).join(', ')||'nothing varies')));
+v.append(E('div',{class:'tools'},xlsxBtn(t),pdfBtn(t),qrBtn(t)));
 var hr=E('tr',null,E('th',{class:'corner'},'Well'));for(var c=1;c<=12;c++)hr.append(E('th',null,c));var tb=E('tbody');
-ROWS.forEach(function(r){var tr=E('tr',null,E('th',null,r));for(var c=1;c<=12;c++){var id=r+c;tr.append(E('td',null,compact?(t.reagents.map(function(x,i){return vary[i]?fmt(t.conc[id][i])+suf(x):null}).filter(Boolean).join('\n')||'—'):(lines(t,id).join('\n')||'—')))}tb.append(tr)});
-v.append(E('div',{class:'tw'},E('table',{class:compact?'compact':''},E('thead',null,hr),tb)),E('p',{class:'hint'},'Swipe sideways to see all 12 columns.'))}
+ROWS.forEach(function(r){var tr=E('tr',null,E('th',null,r));for(var c=1;c<=12;c++)tr.append(E('td',null,lines(t,r+c).join('\n')||'—'));tb.append(tr)});
+v.append(E('div',{class:'tw'},E('table',null,E('thead',null,hr),tb)),E('p',{class:'hint'},'Swipe sideways to see all 12 columns.'),qrCard(t))}
 /* ---- upload + register ---- */
 function parse(buf,fname){var wb=XLSX.read(buf,{type:'array'}),ws=wb.Sheets.Plate||wb.Sheets[wb.SheetNames[0]];
 var g=function(r,c){var x=ws[XLSX.utils.encode_cell({r:r-1,c:c-1})];return x?x.v:undefined};
